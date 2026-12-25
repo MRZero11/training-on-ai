@@ -9,7 +9,7 @@ pyDatalog.create_terms('Person, Income, Category, Rate, Tax,'
 +person("john", 45000)
 +person("mary", 60000)
 +person("alex", 20000)
-+persom("linda",75000)
++person("linda",75000)
 
 #فئات الضرائب حسب الدخل
 +tax_rate("low_income",0.1)
