@@ -1,0 +1,58 @@
+from pyDatalog import pyDatalog 
+pyDatalog.create_terms('parent,male,female,father,mother,grandfather,grandmother,ancestor,age,adult,A,X,Y,Z')
+
++parent('John','Bob')
++parent('Mary','Bob')
++parent('Bob','Alice')
++parent('Bob','Charlie')
++parent('Charlie','David')
++parent('Mosa','Ahmed')
++parent('Maha','Ahmed')
+
++male('John')
++male('Bob')
++male('Charlie')
++male('David')
++male('Ahmed')
++male('Mosa')
++female('Maha')
++female('Mary')
++female('Alice')
+
++age('Ahmed',20)
++age('Mosa',60)
++age('Maha', 45)
++age('John',60)
++age('Bob',35)
++age('Charlie',10)
++age('David',2)
++age('Mary',58)
++age('Alice',12)
+
+mother(X,Y) <= parent(X,Y) & female(X)
+father(X,Y) <= parent(X,Y) & male(X)
+ancestor(X,Y) <= parent(X,Y)
+ancestor(X,Y) <= parent(X,Y) & ancestor(Z,Y)
+
+adult(X) <= age(X,A) & (A>=18)
+
+print("="*30)
+print("1 all the father and their sons(father):")
+print(father(X,Y))
+
+print("="*30)
+print("2.the ancestors of Alice:")
+print(ancestor(X,'Alice'))
+
+print("="*30)
+print("3.the adult people:")
+print(adult(X))
+print("="*30)
+print ("the grand parents: ")
+grandfather(X,Y) <= father(X,Z) & parent(Z,Y)
+
+grandmother(X,Y) <= mother(X,Z) & parent(Z,Y)
+print(grandfather(X,Y))
+print(grandmother(X,Y))
+print("="*30)
+print (father(X,'David'))
